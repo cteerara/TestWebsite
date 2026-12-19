@@ -12,8 +12,7 @@ import {validate, calcProtein} from "./protein.js";
 
 const f1 = (n) => n.toFixed(1);
 
-// ปุ่มขยายตัวอักษร
-// ปุ่มขนาดตัวอักษร: ▲ = ขยาย, ▼ = ลด (Thai labels kept for screen readers and the tooltip)
+// Font size changes: ▲ = ขยาย, ▼ = ลด (Thai labels kept for screen readers and the tooltip)
 const SIZES = [100, 115, 130]; // font size steps in %
 let sizeStep = 0;
 const upBtn = html`<button class="size" type="button" aria-label="ขยายตัวอักษร" title="ขยายตัวอักษร">▲</button>`;
@@ -30,10 +29,18 @@ setSize(0);
 const sizeBtn = html`<div class="sizes" role="group" aria-label="ขนาดตัวอักษร">${upBtn}${downBtn}</div>`;
 ```
 
+```js
+// ---- จำนวนผู้เข้าชม (from GoatCounter; hidden if unavailable) ----
+// Needs "Allow adding visitor counts on your website" enabled in GoatCounter settings.
+const visits = await fetch("https://cteerara.goatcounter.com/counter/TOTAL.json")
+  .then((r) => (r.ok ? r.json() : null))
+  .catch(() => null);
+```
+
 <div class="top">
   <div>
     <h1>โปรตีนที่ควรกินต่อวัน</h1>
-    <p class="lead">ใส่ส่วนสูงกับน้ำหนักตัวตอนนี้ แล้วกดปุ่ม “คำนวณ”</p>
+    <p class="lead">ใส่ส่วนสูงกับน้ำหนักตัวตอนนี้ แล้วกดปุ่ม “คำนวณ”${visits ? html`<span class="visits">ผู้เข้าชม ${visits.count} ครั้ง</span>` : ""}</p>
   </div>
   ${sizeBtn}
 </div>
@@ -150,13 +157,4 @@ if (input) {
     </div>`);
   }
 }
-```
-
-```js
-// ---- จำนวนผู้เข้าชม (from GoatCounter; hidden if unavailable) ----
-// Needs "Allow adding visitor counts on your website" enabled in GoatCounter settings.
-const visits = await fetch("https://cteerara.goatcounter.com/counter/TOTAL.json")
-  .then((r) => (r.ok ? r.json() : null))
-  .catch(() => null);
-if (visits) display(html`<p class="visits">ผู้เข้าชม ${visits.count} ครั้ง</p>`);
 ```
