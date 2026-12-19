@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>โปรตีนที่ควรกินต่อวัน</title>
+<meta name="claude:search" content="เครื่องคำนวณง่ายๆ ตัวหนังสือใหญ่ สำหรับผู้ที่มีน้ำหนักเกินหรือโรคอ้วน กรอกส่วนสูงและน้ำหนักตัวตอนนี้ แล้วได้ปริมาณโปรตีนที่ควรกินต่อวันเป็นกรัม พร้อมตัวอย่างอาหารและลิงก์ตารางอาหารแลกเปลี่ยน มีปุ่มขยายตัวอักษร และส่วนพับเก็บวิธีคำนวณกับเอกสารอ้างอิงสำหรับบุคลากรทางการแพทย์">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#eef4f4; --surface:#ffffff; --ink:#0f2a29; --muted:#455f5e; --line:#b9cfce;
+  --accent:#0b6360; --accent-ink:#ffffff; --result:#dcefec; --warn:#8a4b00; --notice:#fff4dc; --notice-ink:#5a3a00;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1b1b; --surface:#152726; --ink:#eef6f5; --muted:#b0cac8; --line:#34504f;
+    --accent:#5fd0c8; --accent-ink:#06201f; --result:#1b3a38; --warn:#f0b36a; --notice:#3a2f14; --notice-ink:#ffe2a8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1b1b; --surface:#152726; --ink:#eef6f5; --muted:#b0cac8; --line:#34504f;
+  --accent:#5fd0c8; --accent-ink:#06201f; --result:#1b3a38; --warn:#f0b36a; --notice:#3a2f14; --notice-ink:#ffe2a8;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:100%}
+html.big{font-size:115%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.75;font-size:.95rem}
+main{max-width:560px;margin:0 auto;padding:24px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.3rem;line-height:1.4;margin:0 0 6px;font-weight:700}
+p{margin:0 0 .6em}
+p.lead{margin:0 0 22px;color:var(--muted)}
+.size{flex:none;font:inherit;font-size:.9rem;font-weight:500;margin:0;width:auto;padding:8px 12px;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);cursor:pointer;line-height:1.4}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.inwrap{position:relative}
+input{width:100%;font:inherit;font-size:1.15rem;padding:12px 70px 12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
+#go{width:100%;font:inherit;font-size:1rem;font-weight:700;padding:16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.err{color:var(--warn);margin:12px 0 0;min-height:1.4em;font-weight:500}
+#out{margin-top:22px;display:none}
+.hero{background:var(--result);border-radius:12px;padding:22px;margin-bottom:16px}
+.hero .big{font-size:2.6rem;font-weight:700;line-height:1.2}
+.hero .big small{font-size:1.05rem;font-weight:700;margin-left:8px}
+.hero p{margin:6px 0 0;font-size:.95rem}
+.food{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:1.05rem;line-height:1.4;margin:0 0 10px}
+.food ul{margin:0 0 12px;padding-left:1.3em}
+.food li{margin-bottom:4px;font-size:.95rem}
+.food .eq{font-weight:700}
+.food a{display:inline-block;margin-top:4px;color:var(--accent);font-weight:700}
+.notice{background:var(--notice);color:var(--notice-ink);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px;font-size:.92rem}
+summary{cursor:pointer;padding:14px 0;font-weight:500}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+dl{margin:0}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.6}
+.line:last-child{border-bottom:0}
+dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
+.tech{font-size:.9rem;color:var(--muted);padding-bottom:14px;line-height:1.7}
+.tech h3{font-size:1rem;margin:14px 0 6px;color:var(--ink)}
+.tech ol{margin:0;padding-left:20px}
+.tech li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>โปรตีนที่ควรกินต่อวัน</h1>
+      <p class="lead">ใส่ส่วนสูงกับน้ำหนักตัวตอนนี้ แล้วกดปุ่ม “คำนวณ”</p>
+    </div>
+    <button id="size" class="size" type="button" aria-pressed="false">ขยายตัวอักษร</button>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="h">ส่วนสูง</label>
+      <div class="inwrap">
+        <input id="h" type="number" inputmode="decimal" min="100" max="250" step="0.1" placeholder="เช่น 160">
+        <span class="unit">เซนติเมตร</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="w">น้ำหนักตัวตอนนี้</label>
+      <div class="inwrap">
+        <input id="w" type="number" inputmode="decimal" min="20" max="400" step="0.1" placeholder="เช่น 85">
+        <span class="unit">กิโลกรัม</span>
+      </div>
+    </div>
+    <button id="go" type="button">คำนวณ</button>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+
+  <div id="out" aria-live="polite">
+    <div class="hero">
+      <p>ใน 1 วัน ควรกินโปรตีนประมาณ</p>
+      <div class="big"><span id="prot">–</span><small>กรัม</small></div>
+      <p id="meal"></p>
+    </div>
+
+    <div class="food">
+      <h2>โปรตีนมีในอาหารอะไรบ้าง</h2>
+      <p>ไข่ เนื้อสัตว์ ปลา เต้าหู้ และนม</p>
+      <p class="eq">ไข่ 1 ฟอง หรือเนื้อสัตว์สุก 2 ช้อนกินข้าว ได้โปรตีนประมาณ 7 กรัม</p>
+      <p>ถ้ากินในมื้อหลักได้ไม่พอ ให้กินมื้อเล็กเสริมระหว่างวันได้</p>
+      <a href="https://www.siphhospital.com/th/news/article/share/food-exchange-for-diabetes" target="_blank" rel="noopener">ดูตารางอาหารแลกเปลี่ยนเพิ่มเติม (รพ.ศิริราช ปิยมหาราชการุณย์)</a>
+    </div>
+
+    <div class="notice">
+      <p style="margin:0">ตัวเลขนี้เป็นเพียงค่าประมาณ หากท่านมีโรคไตหรือมีโรคประจำตัวอื่นที่ต้องระวังการกินโปรตีน ควรปรึกษาแพทย์หรือนักกำหนดอาหารเพิ่มเติม</p>
+    </div>
+
+    <details>
+      <summary>ดูวิธีคำนวณและเอกสารอ้างอิง (สำหรับบุคลากรทางการแพทย์)</summary>
+      <dl id="detail"></dl>
+      <div class="tech">
+        <h3>วิธีคำนวณ</h3>
+        <p style="margin:0">IBW = 22.9 × ส่วนสูง² (เมตร) / Adjusted BW = IBW + 0.25 × (ABW − IBW) / BMI ≥ 30 ใช้โปรตีน 1.2 ก./กก. Adjusted BW/วัน / BMI 25–29.9 ใช้โปรตีน 1.2 ก./กก. IBW/วัน / BMI &lt; 25 ใช้โปรตีน 1.0 ก./กก. ABW/วัน</p>
+        <h3>เอกสารอ้างอิง</h3>
+        <ol>
+          <li>WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363(9403):157–163. doi:10.1016/S0140-6736(03)15268-3 (BMI 18.5–22.9 เป็นช่วงความเสี่ยงต่ำสำหรับชาวเอเชีย ใช้ขีดบน 22.9 เป็นค่า BMI อ้างอิงของ IBW)</li>
+          <li>Singer P, et al. ESPEN guideline on clinical nutrition in the intensive care unit. Clin Nutr. 2019;38(1):48–79 และฉบับปรับปรุง Clin Nutr. 2023;42(9):1671–1689 (Adjusted BW = IBW + 0.25 × (ABW − IBW))</li>
+          <li>Krenitsky J. Adjusted body weight, pro: evidence to support the use of adjusted body weight in calculating calorie requirements. Nutr Clin Pract. 2005;20(4):468–473. PMID 16207686</li>
+          <li>American Diabetes Association Professional Practice Committee for Obesity. Pharmacologic Treatment of Obesity in Adults: Standards of Care in Overweight and Obesity. Diabetes, Obesity, and Cardiometabolic CARE. 2026;1(1):5–36. doi:10.2337/doci25-0008 (แนะนำให้ให้คำปรึกษาเรื่องโปรตีนที่เพียงพอและกิจกรรมเสริมสร้างกล้ามเนื้อในผู้ใช้ยาลดน้ำหนัก โดยไม่ได้ระบุตัวเลขกรัม/กก.)</li>
+          <li>Belančić A, Skroče K, Gkrinia EMM, Marinović Glavić M, Kwok MK. Preventive Strategies to Reduce Sarcopenia Risk During GLP-1-Based Anti-Obesity Therapy. J Clin Med. 2026;15(15):5870. doi:10.3390/jcm15155870 (เสนอโปรตีน 1.2–1.6 ก./กก./วัน คำนวณจากน้ำหนักในอุดมคติหรือน้ำหนักที่ปรับแล้ว ระหว่างการรักษาด้วย GLP-1 RA)</li>
+          <li>Kokura Y, Ueshima J, Saino Y, Maeda K. Enhanced protein intake on maintaining muscle mass, strength, and physical function in adults with overweight/obesity: A systematic review and meta-analysis. Clin Nutr ESPEN. 2024;63:417–426. doi:10.1016/j.clnesp.2024.06.030 (โปรตีนที่เพิ่มขึ้นช่วยลดการสูญเสียมวลกล้ามเนื้อขณะลดน้ำหนัก แต่ไม่ได้ช่วยด้านความแข็งแรงและสมรรถภาพทางกายอย่างมีนัยสำคัญ)</li>
+          <li>โรงพยาบาลศิริราช ปิยมหาราชการุณย์. อาหารแลกเปลี่ยน สำหรับผู้เป็นเบาหวาน. https://www.siphhospital.com/th/news/article/share/food-exchange-for-diabetes (เนื้อสัตว์ 1 ส่วน = เนื้อสุก 30 กรัม หรือ 2 ช้อนกินข้าว ให้โปรตีน 7 กรัม ไข่ไก่ 1 ฟองจัดเป็น 1 ส่วน)</li>
+        </ol>
+        <p style="margin:8px 0 0">หมายเหตุ: ข้อ 2–3 ใช้อ้างอิงเฉพาะสูตร Adjusted BW (บริบทผู้ป่วยวิกฤต) ไม่ใช่ผู้ป่วยนอก ตัวเลข 1.2 ก./กก. เป็นขอบล่างของช่วงในข้อ 5 ซึ่งยังไม่ชัดเจนว่าควรอิงน้ำหนักแบบใด และหลักฐานส่วนใหญ่ไม่ได้มาจากการศึกษาเฉพาะ GLP-1 RA ส่วนสูตร IBW = BMI 22.9 × ส่วนสูง² เป็นการนำเกณฑ์ BMI ของชาวเอเชียมาใช้ ไม่ใช่สูตรที่แนวทางใดกำหนดไว้โดยตรง</p>
+      </div>
+    </details>
+  </div>
+</main>
+
+<script>
+// IBW = BMI 22.9 × ส่วนสูง² (ขีดบนของช่วง BMI ปกติสำหรับชาวเอเชีย ตาม WHO 2004)
+var IBW_BMI = 22.9;
+// Adjusted BW = IBW + 0.25 × (ABW − IBW)
+var ADJ_FACTOR = 0.25;
+
+function line(k, v){ return '<div class="line"><dt>'+k+'</dt><dd>'+v+'</dd></div>'; }
+function f1(n){ return n.toFixed(1); }
+
+function calc(){
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  var h = parseFloat(document.getElementById('h').value);
+  var w = parseFloat(document.getElementById('w').value);
+  err.textContent = '';
+  if(!(h >= 100 && h <= 250)){ out.style.display='none'; err.textContent='ใส่ส่วนสูงเป็นเซนติเมตร ระหว่าง 100 ถึง 250'; return; }
+  if(!(w >= 20 && w <= 400)){ out.style.display='none'; err.textContent='ใส่น้ำหนักเป็นกิโลกรัม ระหว่าง 20 ถึง 400'; return; }
+
+  var m = h/100, bmi = w/(m*m), rows = '', base, factor;
+  rows += line('BMI', f1(bmi)+' กก./ม.²');
+  rows += line('น้ำหนักตัวตอนนี้ (ABW)', f1(w)+' กก.');
+  if(bmi >= 30){
+    var ibw = IBW_BMI*m*m;
+    base = ibw + ADJ_FACTOR*(w - ibw);
+    factor = 1.2;
+    rows += line('น้ำหนักที่เหมาะสม (IBW)', f1(ibw)+' กก.');
+    rows += line('น้ำหนักที่ปรับแล้ว (Adjusted BW)', f1(base)+' กก.');
+    rows += line('สูตรโปรตีน', '1.2 ก./กก. Adj BW/วัน');
+  } else if(bmi >= 25){
+    var ibw2 = IBW_BMI*m*m;
+    base = ibw2;
+    factor = 1.2;
+    rows += line('น้ำหนักที่เหมาะสม (IBW)', f1(ibw2)+' กก.');
+    rows += line('สูตรโปรตีน', '1.2 ก./กก. IBW/วัน');
+  } else {
+    base = w;
+    factor = 1.0;
+    rows += line('น้ำหนักที่ใช้คำนวณ', f1(w)+' กก.');
+    rows += line('สูตรโปรตีน', '1.0 ก./กก. ABW/วัน');
+  }
+  var prot = base*factor;
+  document.getElementById('prot').textContent = Math.round(prot);
+  document.getElementById('meal').textContent = 'ถ้ากิน 3 มื้อ กินมื้อละประมาณ ' + Math.round(prot/3) + ' กรัม';
+  document.getElementById('detail').innerHTML = rows;
+  out.style.display = 'block';
+}
+
+document.getElementById('go').addEventListener('click', calc);
+['h','w'].forEach(function(id){
+  document.getElementById(id).addEventListener('keydown', function(e){ if(e.key==='Enter') calc(); });
+});
+document.getElementById('size').addEventListener('click', function(){
+  var on = document.documentElement.classList.toggle('big');
+  this.setAttribute('aria-pressed', on ? 'true' : 'false');
+  this.textContent = on ? 'ลดตัวอักษร' : 'ขยายตัวอักษร';
+});
+</script>
+</body>
+</html>
