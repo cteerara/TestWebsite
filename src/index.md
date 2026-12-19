@@ -151,3 +151,12 @@ if (input) {
   }
 }
 ```
+
+```js
+// ---- จำนวนผู้เข้าชม (from GoatCounter; hidden if unavailable) ----
+// Needs "Allow adding visitor counts on your website" enabled in GoatCounter settings.
+const visits = await fetch("https://cteerara.goatcounter.com/counter/TOTAL.json")
+  .then((r) => (r.ok ? r.json() : null))
+  .catch(() => null);
+if (visits) display(html`<p class="visits">ผู้เข้าชม ${visits.count} ครั้ง</p>`);
+```

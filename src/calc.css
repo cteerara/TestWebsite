@@ -55,3 +55,4 @@ dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
 .tech li{margin-bottom:6px}
 .chart{margin:10px 0 4px}
 .chart svg{max-width:100%;height:auto;background:transparent;color:var(--ink)}
+.visits{margin-top:28px;text-align:center;font-size:.85rem;color:var(--muted)}
